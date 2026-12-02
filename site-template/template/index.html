@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Peniel Dental Clinic | A Healthier Smile Begins With the Right Dental Care</title>
+    <!-- Open Graph / WhatsApp / Social Media Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Peniel Dental Clinic" />
+    <meta property="og:title" content="Peniel Dental Clinic | A Healthier Smile Begins With the Right Dental Care" />
+    <meta property="og:description" content="Quality dental care, modern treatments, and a healthier smile you can feel confident about. Root canal, teeth whitening, braces, Invisalign, dental surgery and more in Ibadan." />
+    <meta property="og:url" content="https://penieldentalclinic.vercel.app/" />
+    <meta property="og:image" content="https://penieldenta1clinic.vercel.app/images/og-image.jpg" />
+    <meta property="og:image:secure_url" content="https://penieldenta1clinic.vercel.app/images/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content="Peniel Dental Clinic social preview" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Peniel Dental Clinic | A Healthier Smile Begins With the Right Dental Care" />
+    <meta name="twitter:description" content="Quality dental care, modern treatments, and a healthier smile you can feel confident about." />
+    <meta name="twitter:image" content="https://penieldenta1clinic.vercel.app/images/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Peniel Dental Clinic social preview" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <!-- Tailwind CSS v3 with Plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#0078A8',
+                            darkblue: '#00658F',
+                            cream: '#F7F3EE',
+                            tint: '#E5F7FB',
+                            ink: '#1F2328',
+                            neon: '#00FF66',
+                            neonhover: '#05e05d',
+                            dark: '#0C0D12'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- BEGIN: Custom Styles -->
+    <style data-purpose="custom-layout">
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .arch-container {
+            border-top-left-radius: 80px;
+            border-top-right-radius: 80px;
+        }
+
+        @media (min-width: 768px) {
+            .arch-container {
+                border-top-left-radius: 140px;
+                border-top-right-radius: 140px;
+            }
+        }
+
+        .hero-collage-shadow {
+            box-shadow: 14px 14px 0 #0078A8, 0 24px 48px rgba(0, 120, 168, 0.18);
+        }
+
+        .curved-underline {
+            position: relative;
+        }
+
+        .curved-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: #00FF66;
+            border-radius: 9999px;
+        }
+
+        .motion-ready [data-reveal] {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 650ms ease, transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+
+        .motion-ready [data-reveal].is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .motion-ready [data-reveal] {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+    </style>
+    <!-- END: Custom Styles -->
+</head>
+
+<body class="font-sans text-brand-ink bg-brand-cream antialiased overflow-x-hidden">
+    <!-- BEGIN: Navigation -->
+    <header class="w-full bg-brand-cream sticky top-0 z-50 transition-all border-b border-brand-blue/10 shadow-sm"
+        data-purpose="header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a class="flex items-center gap-2 group" data-purpose="brand-logo" href="coming-soon.html">
+                <img alt="Peniel Dental Clinic logo" class="w-14 h-14 object-contain" src="assets/logo.png" />
+                <div class="flex flex-col leading-none text-brand-ink">
+                    <span class="text-2xl font-extrabold tracking-tight text-brand-ink">Peniel</span>
+                    <span class="text-sm font-semibold tracking-wider text-brand-blue">Dental Clinic</span>
+                </div>
+            </a>
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-brand-ink/80">
+                <a class="hover:text-brand-blue transition-colors duration-150" href="coming-soon.html">HOME</a>
+                <a class="hover:text-brand-blue transition-colors duration-150" href="coming-soon.html">ABOUT US</a>
+                <a class="hover:text-brand-blue transition-colors duration-150" href="coming-soon.html">SERVICES</a>
+                <a class="hover:text-brand-blue transition-colors duration-150" href="coming-soon.html">CONTACT</a>
+            </nav>
+            <!-- Header Action Button -->
+            <div>
+                <a class="inline-flex items-center justify-center bg-brand-blue hover:bg-brand-darkblue text-white text-xs md:text-sm font-extrabold px-6 py-3 rounded-full transition-transform duration-200 transform hover:scale-105 shadow-md shadow-brand-blue/25 tracking-wider"
+                    href="https://wa.me/2348116777228?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20Peniel%20Dental%20Clinic."
+                    target="_blank" rel="noopener noreferrer">
+                    Schedule a Visit
+                </a>
+            </div>
+        </div>
+    </header>
+    <!-- END: Navigation -->
+    <!-- BEGIN: HeroSection -->
+    <section class="bg-brand-cream text-brand-ink pt-10 pb-20 md:pt-16 md:pb-32 relative overflow-hidden"
+        data-purpose="hero-section" id="home">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                <!-- Hero Text Content -->
+                <div class="lg:col-span-6 space-y-6 md:space-y-8 z-10 text-center lg:text-left">
+                    <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-black leading-[1.12] tracking-tight text-brand-ink">
+                        A Healthier Smile Begins With the Right Dental Care.
+                    </h1>
+                    <p class="text-brand-ink/70 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
+                        Quality dental care, modern treatments, and a healthier smile you can feel confident about.
+                    </p>
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+                        <a class="inline-flex items-center justify-center bg-brand-blue hover:bg-brand-darkblue text-white text-sm font-black px-8 py-4 rounded-full transition-transform duration-200 transform hover:scale-105 shadow-lg shadow-brand-blue/25 tracking-wider"
+                            href="#book">
+                            Schedule an Appointment
+                        </a>
+                        <a class="inline-flex items-center justify-center border-2 border-brand-blue/30 hover:border-brand-blue text-brand-blue text-sm font-bold px-8 py-4 rounded-full transition-colors tracking-wider"
+                            href="#services">
+                            Explore Our Services
+                        </a>
+                    </div>
+                    <!-- Social Proof / Rating Badge -->
+                    <div class="pt-6 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-6">
+                        <div class="text-center lg:text-left">
+                            <div
+                                class="text-xl font-black text-brand-ink flex items-center justify-center lg:justify-start gap-2">
+                                <span>4.9/5 Patient Rating</span>
+                            </div>
+                            <div class="flex items-center gap-2 mt-1 justify-center lg:justify-start">
+                                <span class="text-xs text-brand-ink/60">Based on patient feedback</span>
+                                <div class="flex text-amber-400 text-xs">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hidden sm:block w-px h-10 bg-brand-blue/20"></div>
+                        <div class="flex flex-col gap-2 text-xs font-semibold text-brand-ink/80">
+                            <span class="flex items-center gap-2 justify-center lg:justify-start">
+                                <i class="fa-solid fa-shield-heart text-brand-blue"></i> Trusted Dental Care
+                            </span>
+                            <span class="flex items-center gap-2 justify-center lg:justify-start">
+                                <i class="fa-solid fa-heart-pulse text-brand-blue"></i> Patient-Centred Experience
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Hero Visual Collage -->
+                <div class="lg:col-span-6 relative flex items-center justify-center">
+                    <div class="relative w-full max-w-[520px] aspect-[520/500] justify-self-center">
+                        <!-- Top right framed photo with inverted arch -->
+                        <div
+                            class="absolute left-[61%] top-0 w-[37%] h-[44%] rounded-b-[999px] overflow-hidden bg-brand-tint shadow-lg">
+                            <img alt="Smiling man with a bright confident smile"
+                                class="w-full h-full object-cover object-center" src="images/image.png" />
+                        </div>
+                        <!-- Bottom right circular portrait -->
+                        <div
+                            class="absolute left-[61%] top-[53%] w-[37%] h-[44%] rounded-full overflow-hidden shadow-lg">
+                            <img alt="Smiling woman in a white top"
+                                class="w-full h-full object-cover object-center" src="images/image2.png" />
+                        </div>
+                        <!-- Main arched portrait -->
+                        <div
+                            class="absolute left-0 top-0 w-[55%] h-[95%] rounded-t-[999px] overflow-hidden border-4 border-white hero-collage-shadow">
+                            <img alt="Woman in a mustard turtleneck smiling confidently"
+                                class="w-full h-full object-cover object-top" src="images/hero.png" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- END: HeroSection -->
+    <!-- BEGIN: WelcomePhilosophy -->
+    <section class="py-16 md:py-24 bg-white relative overflow-hidden" data-purpose="philosophy-section" id="about">
+        <!-- Floating smiling avatar bubbles in background -->
+        <div
+            class="absolute -left-8 top-12 w-20 h-20 md:w-28 md:h-28 rounded-full overflow-hidden border-4 border-blue-100 hidden sm:block opacity-90 shadow-lg">
+            <img alt="Joyful smiling patient" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtKmuBmAfo7Q5CC3h7g3cn6Tx1EXhG0uTKc8ea_Oa5iaL1gDPvNeS1uNvR9XHfNGikpo-oTYun_vhr8gXSVNNBrrSnIKPrFnlj1P-gwIItsaqVDH9JMmPJBRwBhbH-FasNyVLd3fIu8uIVZyip0c1iZ2Dj2GhXgf-p6dYYvV-5yCkCOGymV91z4MB0C7R1GrRVGHaNgKphiCdvO3xG0yEUSv7BSijOBy1wv4Uin1ov" />
+        </div>
+        <div
+            class="absolute -right-8 top-10 w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-pink-100 hidden sm:block opacity-90 shadow-lg">
+            <img alt="Happy confident smile" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAD9P-FR4luWwpagTMq0DLNw_tC7CiXJejxfRwU2zR2u20nqPI4PkCZK7LlXUl7LMPE_paR_kPpEqgGwHzWfhp6HnfmHMjYMA6JXhT4pcEbsLVXq6jZMUCWaH7bUdh3Tc-lfu1m8g1iKvku3SZwRYp9uD4dOcDfFh6nzKSUJunVgikqIH_Q_KyQ38_oeih9Bil9xbxKnzEESs8u_hT2V298rWYZg4RuFFdgSSf8iiOI" />
+        </div>
+        <div
+            class="absolute left-10 bottom-6 w-20 h-20 rounded-full overflow-hidden border-4 border-yellow-100 hidden lg:block opacity-85 shadow-md">
+            <img alt="Smiling smiling man" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyKmhWqFfaMrqVtNZu-0F66S_hRA1DpIN2sB1VdwjK9xYT76YyxbnRcpJVv8-bVkwG_YPEtu7GXGTN6JhT63lbSMLlUyZ3CN1rpAaQ5R7aqGn0E84Lj0kTBEtsr7sRByO7E-KxbfcyRcr1a3KUa9fV4hud1pv8V4ySYddvqJ_N8XBd-7ZdIFTwbL2yGXme0IlHHs7aQiJIATmv6Sm-5H_kJpggIrtfMazq7I9kPvv1" />
+        </div>
+        <div
+            class="absolute -right-6 bottom-4 w-20 h-20 rounded-full overflow-hidden border-4 border-amber-100 hidden lg:block opacity-85 shadow-md">
+            <img alt="Smiling female patient" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxa48v5qoA_GpkCfaSzyJaLswzHH7ZJaylqQ9LTojVOvBzSh7ZGh0prkQ9MZyGdYsHwzL3wUYzIoAi1FIPMdWsO8gfN1WlZotygRVZJv2777CiTuIjf8ESkEvU63igiO4VGLykqr011NAaTdaGRvD4CQwS28bS54wJW18AEbPCf0Hxev_4m6ScElYJZ5wHXQudGUzQzw9O3uYKir4-klIbWdYaK5Lk7r6PTL8Z_f2I" />
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+                <!-- Who We Are image -->
+                <div class="relative">
+                    <div class="overflow-hidden rounded-[2rem] border-4 border-brand-tint shadow-xl">
+                        <img alt="Treatment room at Peniel Dental Clinic"
+                            class="w-full h-full object-cover aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5]"
+                            loading="lazy" src="images/whoweare.jpg" />
+                    </div>
+                </div>
+                <!-- Philosophy copy -->
+                <div class="text-center lg:text-left">
+            <p class="text-sm font-bold tracking-wider text-brand-blue uppercase mb-4">
+                Who We Are
+            </p>
+            <h2
+                class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 leading-snug tracking-tight max-w-3xl mx-auto lg:mx-0 font-sans">
+                Your Smile Deserves Care That Goes Beyond the Ordinary.
+            </h2>
+            <p class="mt-6 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                At Peniel Dental Clinic, we understand that good oral health contributes to your overall well-being and
+                confidence. That's why we approach every patient with attention, compassion, and a commitment to
+                quality.
+            </p>
+            <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                Whether you're visiting for a routine checkup or seeking a solution to a dental concern, we're here to
+                make every step of your experience worthwhile.
+            </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- END: WelcomePhilosophy -->
+    <!-- BEGIN: OurServices -->
+    <section class="py-20 bg-[#F7F9FD] border-t border-slate-100" data-purpose="services-grid" id="services">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                    Our Service
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    We offer a range of dental services designed to protect, restore, and improve your oral health.
+                    From preventive care to specialised treatments, our focus remains on providing solutions that meet
+                    your individual needs.
+                </p>
+            </div>
+            <!-- Services 7 Grid Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div
+                    class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-shadow text-center flex flex-col items-center h-full">
+                    <div
+                        class="w-16 h-16 rounded-full bg-blue-50 text-brand-blue flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-tooth"></i>
+                    </div>
+                    <span class="text-xs font-black tracking-widest text-brand-blue/70 mb-2">01</span>
+                    <h3 class="text-base font-bold text-slate-900 mb-3">Root Canal (Endodontic)</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                        Root canal treatment is needed when the blood or nerve supply of the tooth is infected
+                        through decay. Sometimes deep restoration or trauma to a tooth may cause nerve damage to the
+                        point that root canal treatment is required.
+                    </p>
+                    <a class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand-blue hover:text-brand-darkblue transition-colors"
+                        href="#contact">
+                        More Info <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </a>
+                </div>
+                <!-- Service Card 2 -->
+                <div
+                    class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-shadow text-center flex flex-col items-center h-full">
+                    <div
+                        class="w-16 h-16 rounded-full bg-blue-50 text-brand-blue flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <span class="text-xs font-black tracking-widest text-brand-blue/70 mb-2">02</span>
+                    <h3 class="text-base font-bold text-slate-900 mb-3">Teeth Whitening</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                        Teeth whitening is a safe procedure to make your teeth whiter and brighter, and therefore more
+                        attractive.
+                    </p>
+                </div>
+                <!-- Service Card 3 -->
+                <div
+                    class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-shadow text-center flex flex-col items-center h-full">
+                    <div
+                        class="w-16 h-16 rounded-full bg-blue-50 text-brand-blue flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-child"></i>
+                    </div>
+                    <span class="text-xs font-black tracking-widest text-brand-blue/70 mb-2">03</span>
+                    <h3 class="text-base font-bold text-slate-900 mb-3">Children Dentistry</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                        Preventive dental care is essential for your kids, and we encourage you to bring your kids to
+                        the dental office from an early age.
+                    </p>
+                    <a class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand-blue hover:text-brand-darkblue transition-colors"
+                        href="#contact">
+                        More Info <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </a>
+                </div>
+                <!-- Service Card 4 -->
+                <div
+                    class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-shadow text-center flex flex-col items-center h-full">
+                    <div
+                        class="w-16 h-16 rounded-full bg-blue-50 text-brand-blue flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-fill-drip"></i>
+                    </div>
+                    <span class="text-xs font-black tracking-widest text-brand-blue/70 mb-2">04</span>
+                    <h3 class="text-base font-bold text-slate-900 mb-3">Dental Filling</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                        Dental filling is the most common dental procedure. It helps restore the function, integrity,
+                        and morphology of damaged tooth structure, and can also improve your cosmetic appearance.
+                    </p>
+                </div>
+                <!-- Service Card 5 -->
+                <div
+                    class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-shadow text-center flex flex-col items-center h-full">
+                    <div
+                        class="w-16 h-16 rounded-full bg-blue-50 text-brand-blue flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-teeth"></i>
+                    </div>
+                    <span class="text-xs font-black tracking-widest text-brand-blue/70 mb-2">05</span>
+                    <h3 class="text-base font-bold text-slate-900 mb-3">Braces / Orthodontic</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                        Orthodontic treatment is a way to correct teeth and jaws that are positioned improperly.
+                    </p>
+                    <a class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand-blue hover:text-brand-darkblue transition-colors"
+                        href="#contact">
+                        More Info <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </a>
+                </div>
+                <!-- Service Card 6 -->
+                <div
+                    class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-shadow text-center flex flex-col items-center h-full">
+                    <div
+                        class="w-16 h-16 rounded-full bg-blue-50 text-brand-blue flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-smile-beam"></i>
+                    </div>
+                    <span class="text-xs font-black tracking-widest text-brand-blue/70 mb-2">06</span>
+                    <h3 class="text-base font-bold text-slate-900 mb-3">Invisalign</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                        Invisalign is a treatment solution for straightening your teeth without using metal brackets.
+                    </p>
+                    <a class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-brand-blue hover:text-brand-darkblue transition-colors"
+                        href="#contact">
+                        More Info <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </a>
+                </div>
+                <!-- Service Card 7 -->
+                <div
+                    class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-shadow text-center flex flex-col items-center h-full md:col-span-2 md:max-w-sm md:justify-self-center lg:col-span-1 lg:col-start-2 lg:max-w-none lg:justify-self-stretch">
+                    <div
+                        class="w-16 h-16 rounded-full bg-blue-50 text-brand-blue flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-syringe"></i>
+                    </div>
+                    <span class="text-xs font-black tracking-widest text-brand-blue/70 mb-2">07</span>
+                    <h3 class="text-base font-bold text-slate-900 mb-3">Dental Surgery</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                        Tooth extraction and odontectomy (wisdom tooth removal).
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- END: OurServices -->
+    <!-- BEGIN: SmileResults -->
+    <section class="py-16 md:py-24 bg-brand-cream border-t border-slate-100" data-purpose="smile-results">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+                <div class="lg:sticky lg:top-32 pt-2 lg:pt-8">
+                    <div>
+                        <p class="text-sm font-bold uppercase tracking-wider text-brand-blue mb-4">Smile Gallery</p>
+                        <h2 class="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight text-slate-900">
+                            Real People.<br />Real Transformation.
+                        </h2>
+                        <p class="mt-6 max-w-md text-sm sm:text-base leading-relaxed text-slate-600">
+                            Explore smile transformations from our whitening gallery.
+                        </p>
+                    </div>
+                    <p class="mt-8 flex items-center gap-2 text-xs font-semibold text-slate-500">
+                        <i class="fa-solid fa-location-dot text-brand-blue" aria-hidden="true"></i>
+                        Onitsha, Anambra State
+                    </p>
+                </div>
+                <div class="grid justify-items-center gap-6">
+                    
+                    <figure class="w-full max-w-[320px] overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-sm">
+                        <img alt="Smile before and after a dental whitening treatment" class="block w-full aspect-square object-cover" loading="lazy" src="assets/results/image2-micro.webp" />
+                    </figure>
+                    <figure class="w-full max-w-[320px] overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-sm">
+                        <img alt="Smile before and after a whitening treatment" class="block w-full aspect-square object-cover" loading="lazy" src="assets/results/image-micro.webp" />
+                    </figure>
+                    <figure class="w-full max-w-[320px] overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-sm">
+                        <img alt="Smile before and after a teeth whitening treatment" class="block w-full aspect-square object-cover" loading="lazy" src="assets/results/image3-micro.webp" />
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- END: SmileResults -->
+    <!-- BEGIN: ThreeStepProcess -->
+    <section class="py-20 bg-white" data-purpose="process-steps">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Section Title -->
+            <p class="text-sm font-bold tracking-wider text-brand-blue uppercase mb-4">Your Path to Better Oral Health</p>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                Getting Dental Care Should Be <span class="curved-underline">Simple</span>.
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-4 max-w-2xl mx-auto leading-relaxed">
+                Whether you have a dental concern or simply want to maintain a healthy smile, getting started with us
+                is straightforward. We've made the process easy so you can focus on what matters: your health.
+            </p>
+            <!-- 3 Steps Visual -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mt-14 mb-12">
+                <!-- Step 1 -->
+                <div class="flex flex-col items-center">
+                    <div
+                        class="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-brand-blue flex items-center justify-center text-white relative shadow-xl shadow-blue-500/15">
+                        <!-- ID Card / Appointment Icon -->
+                        <div class="w-24 h-16 bg-white rounded-lg flex items-center p-2.5 gap-2 shadow-inner">
+                            <div
+                                class="w-8 h-8 rounded-full bg-slate-900 flex-shrink-0 flex items-center justify-center text-white text-xs">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                            <div class="flex-1 space-y-1.5">
+                                <div class="h-1.5 bg-slate-800 rounded-full w-full"></div>
+                                <div class="h-1.5 bg-slate-800 rounded-full w-3/4"></div>
+                                <div class="h-1.5 bg-slate-800 rounded-full w-1/2"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="mt-6 text-xs font-black tracking-widest text-brand-blue uppercase">Step 01</span>
+                    <h3 class="mt-1 font-bold text-slate-900 text-base">Schedule Your Visit</h3>
+                    <p class="mt-2 text-sm text-slate-500 leading-relaxed max-w-xs mx-auto">
+                        Choose a convenient appointment time and let us know what kind of dental care you need.
+                    </p>
+                </div>
+                <!-- Step 2 -->
+                <div class="flex flex-col items-center">
+                    <div
+                        class="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-brand-blue flex items-center justify-center text-white relative shadow-xl shadow-blue-500/15">
+                        <!-- Tooth icon with verified badge -->
+                        <div class="relative">
+                            <i class="fa-solid fa-tooth text-6xl sm:text-7xl text-slate-900"></i>
+                            <div
+                                class="absolute -bottom-1 -right-2 bg-brand-neon rounded-full p-1 border-2 border-brand-blue text-slate-950 flex items-center justify-center text-xs w-6 h-6">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="mt-6 text-xs font-black tracking-widest text-brand-blue uppercase">Step 02</span>
+                    <h3 class="mt-1 font-bold text-slate-900 text-base">Get a Professional Assessment</h3>
+                    <p class="mt-2 text-sm text-slate-500 leading-relaxed max-w-xs mx-auto">
+                        Meet with our dental team for an examination and a discussion about your oral health and
+                        treatment options.
+                    </p>
+                </div>
+                <!-- Step 3 -->
+                <div class="flex flex-col items-center">
+                    <div
+                        class="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-brand-blue flex items-center justify-center text-white relative shadow-xl shadow-blue-500/15">
+                        <!-- Care card icon with tick badge -->
+                        <div
+                            class="w-20 h-20 rounded-full bg-white flex flex-col justify-center items-center p-3 text-slate-800">
+                            <div class="w-10 h-1.5 bg-slate-800 rounded mb-1"></div>
+                            <div class="w-12 h-1.5 bg-slate-800 rounded mb-1"></div>
+                            <div class="w-8 h-1.5 bg-slate-800 rounded"></div>
+                        </div>
+                        <!-- Checkmark circle badge -->
+                        <div
+                            class="absolute top-2 right-4 w-10 h-10 rounded-full border-2 border-white flex items-center justify-center text-white text-sm">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                    </div>
+                    <span class="mt-6 text-xs font-black tracking-widest text-brand-blue uppercase">Step 03</span>
+                    <h3 class="mt-1 font-bold text-slate-900 text-base">Receive Personalised Care</h3>
+                    <p class="mt-2 text-sm text-slate-500 leading-relaxed max-w-xs mx-auto">
+                        Get the appropriate treatment and guidance to help you maintain a healthier, more confident
+                        smile.
+                    </p>
+                </div>
+            </div>
+            <!-- Action Button -->
+            <div>
+                <a class="inline-flex items-center justify-center bg-brand-neon hover:bg-brand-neonhover text-black text-xs md:text-sm font-extrabold px-8 py-3.5 rounded-full transition-transform duration-200 transform hover:scale-105 shadow-md tracking-wider"
+                    href="https://wa.me/2348116777228?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20Peniel%20Dental%20Clinic."
+                    target="_blank" rel="noopener noreferrer">
+                    Book Your Appointment
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- END: ThreeStepProcess -->
+    <!-- BEGIN: TeamSection -->
+    <section class="py-20 bg-brand-cream" data-purpose="team-section" id="team">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-4">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                    The Professionals Behind Your Care.
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    Our team combines clinical expertise, modern training, and a genuine commitment to patient comfort.
+                    Get to know the people who make every visit feel different.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Team Member 1 -->
+                <div
+                    class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-shadow text-center flex flex-col items-center h-full">
+                    <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden border-4 border-brand-tint shadow-md mb-5">
+                        <img alt="Dr. Daniel Okoye, Lead Dentist" class="w-full h-full object-cover object-center"
+                            loading="lazy" src="images/image.png" />
+                    </div>
+                    <p class="text-xs font-black tracking-widest text-brand-blue/70 uppercase">Lead Dentist</p>
+                    <h3 class="mt-2 text-lg font-bold text-slate-900">Dr. Daniel Okoye</h3>
+                    <p class="mt-3 text-sm text-slate-500 leading-relaxed">
+                        Restorative and preventive care with a calm, patient-first approach.
+                    </p>
+                </div>
+                <!-- Team Member 2 -->
+                <div
+                    class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-shadow text-center flex flex-col items-center h-full">
+                    <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden border-4 border-brand-tint shadow-md mb-5">
+                        <img alt="Dr. Amara Nwosu, Orthodontist" class="w-full h-full object-cover object-center"
+                            loading="lazy" src="images/image2.png" />
+                    </div>
+                    <p class="text-xs font-black tracking-widest text-brand-blue/70 uppercase">Orthodontist</p>
+                    <h3 class="mt-2 text-lg font-bold text-slate-900">Dr. Amara Nwosu</h3>
+                    <p class="mt-3 text-sm text-slate-500 leading-relaxed">
+                        Braces and clear aligners tailored to your smile goals.
+                    </p>
+                </div>
+                <!-- Team Member 3 -->
+                <div
+                    class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-shadow text-center flex flex-col items-center h-full">
+                    <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden border-4 border-brand-tint shadow-md mb-5">
+                        <img alt="Dr. Zainab Musa, Dental Surgeon" class="w-full h-full object-cover object-center"
+                            loading="lazy" src="images/hero.png" />
+                    </div>
+                    <p class="text-xs font-black tracking-widest text-brand-blue/70 uppercase">Dental Surgeon</p>
+                    <h3 class="mt-2 text-lg font-bold text-slate-900">Dr. Zainab Musa</h3>
+                    <p class="mt-3 text-sm text-slate-500 leading-relaxed">
+                        Precise surgical care with comfort and safety at the centre.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- END: TeamSection -->
+    <!-- BEGIN: TestimonialsSection -->
+    <section class="py-20 bg-white" data-purpose="testimonials" id="testimonials">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-4">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                    What Our Patients Say.
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    Real comfort, clear communication, and care that puts you first. Here's what patients say about
+                    their visits.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <figure
+                    class="bg-brand-cream rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="flex text-amber-400 text-sm gap-1" aria-label="5 out of 5 stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <i class="fa-solid fa-quote-right text-brand-blue/15 text-2xl"></i>
+                    </div>
+                    <blockquote class="text-sm text-slate-600 leading-relaxed flex-1">
+                        “I used to dread dental appointments. The team explained every step and made me feel
+                        completely at ease.”
+                    </blockquote>
+                    <figcaption class="mt-6 pt-5 border-t border-slate-200">
+                        <p class="text-sm font-bold text-slate-900">Adaeze O.</p>
+                        <p class="text-xs font-semibold text-brand-blue mt-0.5">Teeth Whitening</p>
+                    </figcaption>
+                </figure>
+                <!-- Testimonial 2 -->
+                <figure
+                    class="bg-brand-cream rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="flex text-amber-400 text-sm gap-1" aria-label="5 out of 5 stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <i class="fa-solid fa-quote-right text-brand-blue/15 text-2xl"></i>
+                    </div>
+                    <blockquote class="text-sm text-slate-600 leading-relaxed flex-1">
+                        “My root canal was smooth and painless, and the follow-up care was just as thoughtful.”
+                    </blockquote>
+                    <figcaption class="mt-6 pt-5 border-t border-slate-200">
+                        <p class="text-sm font-bold text-slate-900">Tunde A.</p>
+                        <p class="text-xs font-semibold text-brand-blue mt-0.5">Root Canal</p>
+                    </figcaption>
+                </figure>
+                <!-- Testimonial 3 -->
+                <figure
+                    class="bg-brand-cream rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="flex text-amber-400 text-sm gap-1" aria-label="5 out of 5 stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <i class="fa-solid fa-quote-right text-brand-blue/15 text-2xl"></i>
+                    </div>
+                    <blockquote class="text-sm text-slate-600 leading-relaxed flex-1">
+                        “My clear aligner treatment was carefully planned from day one. I'm so happy with my smile.”
+                    </blockquote>
+                    <figcaption class="mt-6 pt-5 border-t border-slate-200">
+                        <p class="text-sm font-bold text-slate-900">Maryam B.</p>
+                        <p class="text-xs font-semibold text-brand-blue mt-0.5">Invisalign</p>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+    <!-- END: TestimonialsSection -->
+    <!-- BEGIN: HMOSection -->
+    <section class="py-16 bg-[#FAFBFF] border-t border-slate-100" data-purpose="hmo-partners">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                    Your Health Insurance Could Cover Your Dental Visit.
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    We work with selected Health Maintenance Organisations to make accessing dental services easier.
+                    Check whether your HMO is among our partners and speak with our team about your coverage and
+                    eligibility.
+                </p>
+            </div>
+            <!-- Insurance Providers Slider/Grid -->
+            <div class="flex items-center justify-between max-w-4xl mx-auto px-2">
+                <!-- Left chevron -->
+                <button aria-label="Previous provider"
+                    class="text-slate-300 hover:text-slate-600 transition-colors p-2">
+                    <i class="fa-solid fa-chevron-left text-lg"></i>
+                </button>
+                <!-- Partner Logos Grid -->
+                <div class="grid grid-cols-3 gap-6 sm:gap-12 md:gap-20 items-center justify-items-center">
+                    <!-- Reliance HMO -->
+                    <div class="flex flex-col items-center text-center space-y-2">
+                        <div
+                            class="w-14 h-14 rounded-full bg-[#0070F3] flex items-center justify-center text-white text-2xl shadow-sm">
+                            <i class="fa-solid fa-asterisk"></i>
+                        </div>
+                        <span class="text-xs font-bold text-slate-800 tracking-wide">Reliance HMO</span>
+                    </div>
+                    <!-- Total Health Trust (THT) -->
+                    <div class="flex flex-col items-center text-center space-y-1">
+                        <div class="h-14 flex flex-col items-center justify-center">
+                            <span class="text-xl sm:text-2xl font-black text-slate-800 tracking-tight">THT</span>
+                            <span class="text-[9px] uppercase tracking-wider text-slate-400">Total Health Trust</span>
+                        </div>
+                        <span class="text-xs font-bold text-slate-800 tracking-wide">Total Health Trust (THT)</span>
+                    </div>
+                    <!-- AXA Mansard -->
+                    <div class="flex flex-col items-center text-center space-y-2">
+                        <div
+                            class="w-14 h-14 bg-[#00008F] flex items-center justify-center text-white font-black text-xl tracking-tighter shadow-sm">
+                            AXA
+                        </div>
+                        <span class="text-xs font-bold text-slate-800 tracking-wide">AXA Mansard</span>
+                    </div>
+                </div>
+                <!-- Right chevron -->
+                <button aria-label="Next provider" class="text-slate-300 hover:text-slate-600 transition-colors p-2">
+                    <i class="fa-solid fa-chevron-right text-lg"></i>
+                </button>
+            </div>
+            <!-- Pagination dots -->
+            <div class="flex justify-center items-center gap-1.5 mt-8">
+                <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                <span class="w-2 h-2 rounded-full bg-slate-800"></span>
+                <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+            </div>
+        </div>
+    </section>
+    <!-- END: HMOSection -->
+    <!-- BEGIN: FAQSection -->
+    <section class="bg-brand-blue arch-container pt-16 pb-20 text-white mt-10" data-purpose="faq-section">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
+                <p class="text-sm font-bold tracking-wider text-brand-neon uppercase">Need More Information?</p>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+                    Answers to Your Dental Care Questions.
+                </h2>
+                <p class="text-blue-100 text-sm sm:text-base leading-relaxed">
+                    We've answered some common questions to help you understand your oral health and know what to
+                    expect when visiting a dentist.
+                </p>
+            </div>
+            <!-- FAQ Accordion Items -->
+            <div class="space-y-3.5" data-purpose="accordion-group">
+                <!-- FAQ 1 -->
+                <details class="group bg-brand-darkblue rounded-xl p-4 sm:p-5 cursor-pointer border border-blue-400/20"
+                    open="">
+                    <summary
+                        class="flex justify-between items-center font-medium text-sm sm:text-base list-none select-none">
+                        <span>What happens during scaling and polishing?</span>
+                        <span class="text-xs transition-transform duration-200 group-open:rotate-180">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </span>
+                    </summary>
+                    <p class="mt-3 text-xs sm:text-sm text-blue-100 leading-relaxed">
+                        Scaling and polishing is a professional cleaning procedure that removes hardened plaque
+                        (tartar) and surface stains from your teeth. It helps maintain healthy gums, improves oral
+                        cleanliness, and leaves your mouth feeling fresher.
+                    </p>
+                </details>
+                <!-- FAQ 2 -->
+                <details class="group bg-brand-darkblue rounded-xl p-4 sm:p-5 cursor-pointer border border-blue-400/20">
+                    <summary
+                        class="flex justify-between items-center font-medium text-sm sm:text-base list-none select-none">
+                        <span>My teeth feel fine. Do I still need regular dental checkups?</span>
+                        <span class="text-xs transition-transform duration-200 group-open:rotate-180">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </span>
+                    </summary>
+                    <p class="mt-3 text-xs sm:text-sm text-blue-100 leading-relaxed">
+                        Yes. Not every dental problem causes immediate pain or noticeable symptoms. Routine dental
+                        examinations allow professionals to identify early signs of cavities, gum disease, and other
+                        concerns before they become more complicated to treat.
+                    </p>
+                </details>
+                <!-- FAQ 3 -->
+                <details class="group bg-brand-darkblue rounded-xl p-4 sm:p-5 cursor-pointer border border-blue-400/20">
+                    <summary
+                        class="flex justify-between items-center font-medium text-sm sm:text-base list-none select-none">
+                        <span>Can damaged or decayed teeth still be treated?</span>
+                        <span class="text-xs transition-transform duration-200 group-open:rotate-180">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </span>
+                    </summary>
+                    <p class="mt-3 text-xs sm:text-sm text-blue-100 leading-relaxed">
+                        In many cases, yes. Depending on the extent of the damage, treatments such as fillings, root
+                        canal therapy, and dental crowns may help restore the affected tooth. A proper examination will
+                        help determine the most suitable option.
+                    </p>
+                </details>
+                <!-- FAQ 4 -->
+                <details class="group bg-brand-darkblue rounded-xl p-4 sm:p-5 cursor-pointer border border-blue-400/20">
+                    <summary
+                        class="flex justify-between items-center font-medium text-sm sm:text-base list-none select-none">
+                        <span>What if I have a busy schedule or I'm concerned about treatment costs?</span>
+                        <span class="text-xs transition-transform duration-200 group-open:rotate-180">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </span>
+                    </summary>
+                    <p class="mt-3 text-xs sm:text-sm text-blue-100 leading-relaxed">
+                        We understand that time and cost can influence decisions about dental care. Our team can guide
+                        you through available appointment options, applicable HMO coverage, and payment arrangements to
+                        help you plan your visit.
+                    </p>
+                </details>
+                <!-- FAQ 5 -->
+                <details class="group bg-brand-darkblue rounded-xl p-4 sm:p-5 cursor-pointer border border-blue-400/20">
+                    <summary
+                        class="flex justify-between items-center font-medium text-sm sm:text-base list-none select-none">
+                        <span>Can you correct crooked, crowded, or widely spaced teeth?</span>
+                        <span class="text-xs transition-transform duration-200 group-open:rotate-180">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </span>
+                    </summary>
+                    <p class="mt-3 text-xs sm:text-sm text-blue-100 leading-relaxed">
+                        Yes. Depending on your dental condition and treatment goals, options such as braces, clear
+                        aligners, and other cosmetic procedures may help improve tooth alignment and the appearance of
+                        your smile. Our team can assess your teeth and recommend an appropriate treatment.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+    <!-- END: FAQSection -->
+    <!-- BEGIN: SmilesMissionBanner -->
+    <section class="py-20 bg-white text-center relative overflow-hidden" data-purpose="mission-showcase">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
+            <h2
+                class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight max-w-2xl mx-auto leading-tight">
+                Take the First Step Towards Better Oral Health.
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-4 max-w-xl mx-auto leading-relaxed">
+                A confident smile starts with taking care of yourself. Whether you need professional advice, a routine
+                checkup, or a more specialised dental procedure, Peniel Dental Clinic is ready to help.
+            </p>
+            <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-xl mx-auto leading-relaxed">
+                Experience dental care built around your needs, your comfort, and your well-being.
+            </p>
+            <div class="mt-8" id="book">
+                <a class="inline-flex items-center justify-center bg-brand-neon hover:bg-brand-neonhover text-black text-xs md:text-sm font-extrabold px-8 py-3.5 rounded-full transition-transform duration-200 transform hover:scale-105 shadow-md tracking-wider"
+                    href="#book">
+                    Schedule Your Appointment
+                </a>
+            </div>
+        </div>
+        <!-- Floating smiling patient avatars around bottom -->
+        <div class="max-w-5xl mx-auto mt-12 flex items-center justify-around flex-wrap gap-4 px-4 opacity-90">
+            <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-white shadow-md">
+                <img alt="Smiling patient avatar" class="w-full h-full object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkfbpl9cGZo-73SPXe4AYIdp7JjMlT6pMIc7VgK8QvJesuTxqSoL4AoGJcqfRSQImu6of-CQt6Y4Xo1-VTqUS8jF69078gJzX0WstriUCvwnGgRrD7ta-y9Vuyi32paZMzy17_tD1ZI-rJIg5n-JJIlw_PsA1A3VULmUXcQ7Yz31E2YUCltfM75ToAbsTY5XoeeWooiN8bC_r2MF4BzmjB4atXD9GWtrKZMlP4umlu" />
+            </div>
+            <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-white shadow-md">
+                <img alt="Smiling patient avatar" class="w-full h-full object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuClMBS5DAb8xbGX2ySramtxfqCMdUCl3_ipNNtW_GItfBOn95zj4Ik6D0y6vrcxQ0ZDVMkoPvMk1wQ0NZRqpuj-wnzVIdY7z-grEqQuv0h-tLV_vX--NPcG8BdVxN9bUY_MHbwbI86e_npgFf-448OUDBjVFtcLIliRvr2uUwExSyN0cp26Bkh6pxt7tbrErpPjMiZR86mA8j_eGSba4Mcw8djhX7ci5vN2sKgQ9J6-" />
+            </div>
+            <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-white shadow-md">
+                <img alt="Smiling patient avatar" class="w-full h-full object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZoKGz5N_609NN3MKoxLPxLBTcHQDiBtcVpcLSdVfscnLeBGlwhInOgRB3QaqbQvJdVYcn-Yplvsvarr4h0gbJJcE-TP7Zb_bUpZuAfE-hPfbuMrCBDjGGXvR7wBnf_kNEfYFZtuanTqdrB8Bs-jq42A0Kl43_y7B-_j_ZfQ0p6o-rI4Xq25u0SsvSYTqJZT5XLKjsAZageGXIYB9AjHaTIws9POkoX6v_VhJechPW" />
+            </div>
+            <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-white shadow-md">
+                <img alt="Smiling patient avatar" class="w-full h-full object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKsdWEOtgaYQ0YMOaLZM1ZsI2yMSWWmIwUsdOlmXYaQ989FqsYvxOTxmgAHVdeNFDbOnuNpQ9ZT7Wb3CywPW8qQyaPfFpP6m3LCwol5RO9HpGO18RPOtkarFn2yvPtW-UHLnFpBqtkfIO_4pSqwGodC2fkoo2gnHdsOl10VYLrCMKc_Y1uqqmBjIKZNWDmByyxuZG2tWc0V5cqChzXOOaKzH8gznTKmSD8sZs26uwH" />
+            </div>
+            <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-white shadow-md">
+                <img alt="Smiling patient avatar" class="w-full h-full object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCt-zPTx2ynXkgAtk2H6NeUXgFEGntBeYvJoE7RdUhd3_mI4hmMMzr895kBpLrhEbfd1i5lCRDPMh6pBeHoSnQJaBaLg9rruxXAS3UNXGK0t07od39gwwK-LnBGuahDU2DiLuhtZWutoyyB3N_vNMV3fgOOua1usYGhCEh2L9F0rrzMzA1vFhWtwAJrGYCYsREHqcpRhUqrWnL9h3lbCxliycSEQkls6qTynPSdPLb8" />
+            </div>
+        </div>
+    </section>
+    <!-- END: SmilesMissionBanner -->
+    <!-- BEGIN: Footer -->
+    <footer class="bg-brand-dark text-white relative pt-12 pb-8 overflow-hidden" data-purpose="site-footer"
+        id="contact">
+        <!-- Arched Top Graphic with Brand Seal -->
+        <div class="max-w-4xl mx-auto px-4 text-center relative mb-12">
+            <!-- Arched Blue Dome -->
+            <div
+                class="w-64 sm:w-80 h-32 sm:h-40 bg-brand-blue mx-auto rounded-t-full flex items-center justify-center relative shadow-lg">
+                <div class="flex items-center gap-2 text-white">
+                    <img alt="Peniel Dental Clinic logo" class="w-16 h-16 object-contain" src="assets/logo.png" />
+                    <div class="text-left leading-tight">
+                        <div class="text-2xl font-extrabold tracking-tight">Peniel</div>
+                        <div class="text-sm font-semibold tracking-wider text-blue-100">Dental Clinic</div>
+                    </div>
+                </div>
+                <!-- Flanking Faces around dome -->
+                <div
+                    class="absolute -left-10 -bottom-2 w-12 h-12 rounded-full overflow-hidden border-2 border-white shadow hidden sm:block">
+                    <img alt="Smiling face" class="w-full h-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBABm4ub_UxGOtRLkKFIxbsg4C6wZuSrmLmwwTdXECa8UxkD-U8-v6MI-6FVH7tDv7hgYLd2LQEVXVmI527cgCGME95obyKh29AQ_rnw--y7AGnKvO4QckBsglXluax56xfuH47tusYXZAiDUV3QjOIyRNc00F2UlaVWReE1ZUmyEGzFP_c16CWabnDOsxdT2QKQJYKgs8m5wX7TTOU8_-VZe66n2wOmRTZCd6S3bMR" />
+                </div>
+                <div
+                    class="absolute -right-10 -bottom-2 w-12 h-12 rounded-full overflow-hidden border-2 border-white shadow hidden sm:block">
+                    <img alt="Smiling face" class="w-full h-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXDRgyGJ04a4dOQkqTGk_PtG4N7AI9EvjHNfJHUMe3hsHKJJXH2_pa_PZ6I1QoAoAcf2aeihRIV7lHXKVeHVWBYvl9ZFNe7ib3ur6x9Uyb5SEOxeAyFreSUaWV03q5OTlPs366cqzn4tL9y-bMItceRoo1p3h_f_T3p_0NEnFvt3knbmDUWdqAsVH4AK7lPeUI7WuWNueUTMG33e-NHy5rfw6A9ei3GCehjAQNjJFj" />
+                </div>
+            </div>
+        </div>
+        <!-- Newsletter & Subscription Block -->
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 text-center space-y-4">
+            <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                A Little Dental Knowledge Goes a Long Way.
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-400 max-w-lg mx-auto leading-relaxed">
+                Get useful oral healthcare advice, practical tips, clinic updates, and information about our latest
+                services delivered straight to your inbox.
+            </p>
+            <a class="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-blue-200"
+                href="tel:+2348116777228">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                <span>+234 811 677 7228</span>
+            </a>
+            <!-- Newsletter Form -->
+            <form class="space-y-3 pt-4 text-left max-w-lg mx-auto" data-purpose="newsletter-form"
+                onsubmit="event.preventDefault();">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">First Name <span
+                                class="text-red-400">*</span></label>
+                        <input
+                            class="w-full bg-[#E5E9F0] text-slate-900 text-sm rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-brand-blue focus:outline-none"
+                            placeholder="First name" required="" type="text" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Email Address <span
+                                class="text-red-400">*</span></label>
+                        <input
+                            class="w-full bg-[#E5E9F0] text-slate-900 text-sm rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-brand-blue focus:outline-none"
+                            placeholder="you@email.com" required="" type="email" />
+                    </div>
+                </div>
+                <button
+                    class="w-full bg-brand-blue hover:bg-brand-darkblue text-white font-extrabold text-xs uppercase py-3 rounded-lg transition-colors tracking-wider"
+                    type="submit">
+                    Join Our Newsletter
+                </button>
+            </form>
+            <!-- Social Media Icons -->
+            <div class="flex justify-center items-center gap-3 pt-6">
+                <a aria-label="Facebook"
+                    class="w-8 h-8 rounded-full bg-brand-blue text-white flex items-center justify-center text-xs hover:bg-blue-600 transition-colors"
+                    href="#">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a aria-label="Twitter"
+                    class="w-8 h-8 rounded-full bg-brand-blue text-white flex items-center justify-center text-xs hover:bg-blue-600 transition-colors"
+                    href="#">
+                    <i class="fa-brands fa-twitter"></i>
+                </a>
+                <a aria-label="Instagram"
+                    class="w-8 h-8 rounded-full bg-brand-blue text-white flex items-center justify-center text-xs hover:bg-blue-600 transition-colors"
+                    href="#">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a aria-label="LinkedIn"
+                    class="w-8 h-8 rounded-full bg-brand-blue text-white flex items-center justify-center text-xs hover:bg-blue-600 transition-colors"
+                    href="#">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+            </div>
+            <!-- Footer Navigation -->
+            <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 pt-8 border-t border-slate-800 text-xs font-semibold text-slate-300">
+                <a class="hover:text-white transition-colors" href="coming-soon.html">Home</a>
+                <a class="hover:text-white transition-colors" href="coming-soon.html">About Us</a>
+                <a class="hover:text-white transition-colors" href="coming-soon.html">Services</a>
+                <a class="hover:text-white transition-colors" href="coming-soon.html">Contact</a>
+            </nav>
+            <!-- Copyright Notice -->
+            <div class="pt-4 text-[10px] sm:text-xs text-slate-500 uppercase tracking-widest">
+                © 2026 Peniel Dental Clinic. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+    <!-- END: Footer -->
+    <script>
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+            const revealTargets = document.querySelectorAll('main section, body > section, footer');
+
+            revealTargets.forEach((section) => {
+                section.setAttribute('data-reveal', '');
+
+                section.querySelectorAll('.grid > div, .grid > figure').forEach((item, index) => {
+                    item.setAttribute('data-reveal', '');
+                    item.style.transitionDelay = `${Math.min(index * 70, 280)}ms`;
+                });
+            });
+
+            document.body.classList.add('motion-ready');
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealTargets.forEach((section) => {
+                revealObserver.observe(section);
+                section.querySelectorAll('[data-reveal]').forEach((item) => revealObserver.observe(item));
+            });
+        }
+    </script>
+</body>
+
+</html>

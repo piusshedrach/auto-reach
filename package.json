@@ -1,0 +1,58 @@
+{
+  "name": "auto-reach",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-powered business outreach and website generation platform",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/src/server.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx src/database/migrate.ts",
+    "worker:outreach": "tsx workers/outreach.worker.ts",
+    "worker:classification": "tsx workers/classification.worker.ts",
+    "worker:research": "tsx workers/research.worker.ts",
+    "worker:development": "tsx workers/development.worker.ts",
+    "worker:deployment": "tsx workers/deployment.worker.ts",
+    "worker:followup": "tsx workers/followup.worker.ts",
+    "whatsapp:link": "tsx scripts/whatsapp.ts link",
+    "whatsapp:status": "tsx scripts/whatsapp.ts status",
+    "whatsapp:send": "tsx scripts/whatsapp.ts send",
+    "whatsapp:outreach": "tsx scripts/whatsapp-outreach.ts",
+    "ai:check": "tsx scripts/ai-check.ts"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "7.0.0-rc14",
+    "better-sqlite3": "^13.2.0",
+    "bullmq": "^6.7.10",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.3.0",
+    "ioredis": "^6.1.0",
+    "multer": "^2.5.0",
+    "pino": "^10.4.0",
+    "pino-pretty": "^13.2.0",
+    "qrcode-terminal": "^0.12.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^26.6.11",
+    "@types/supertest": "^7.2.1",
+    "drizzle-kit": "^0.31.11",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

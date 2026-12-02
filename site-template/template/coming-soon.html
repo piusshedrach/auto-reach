@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f3ee" />
+    <meta name="description" content="Peniel Dental Clinic is working on its new website. Call or message us on WhatsApp." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Peniel Dental Clinic" />
+    <meta property="og:title" content="Peniel Dental Clinic | Coming Soon" />
+    <meta property="og:description" content="Our new website is on the way. Reach Peniel Dental Clinic by phone or WhatsApp." />
+    <meta property="og:url" content="https://penieldentalclinic.vercel.app/coming-soon.html" />
+    <meta property="og:image" content="https://penieldentalclinic.vercel.app/assets/logo.png" />
+    <title>Peniel Dental Clinic | Coming Soon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#0078A8',
+                            darkblue: '#00658F',
+                            cream: '#F7F3EE',
+                            tint: '#E5F7FB',
+                            ink: '#1F2328',
+                            neon: '#00FF66',
+                            neonhover: '#05e05d',
+                            dark: '#0C0D12'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            color-scheme: light;
+            --cream: #f7f3ee;
+            --paper: #fff;
+            --ink: #1f2328;
+            --blue: #0078a8;
+            --blue-dark: #00658f;
+            --line: rgba(0, 120, 168, .16);
+            --teal-wash: #e5f7fb;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { min-width: 320px; background: var(--cream); }
+
+        body {
+            min-height: 100vh;
+            min-height: 100svh;
+            margin: 0;
+            color: var(--ink);
+            background: var(--cream);
+            font-family: "Plus Jakarta Sans", sans-serif;
+        }
+
+        a { color: inherit; }
+
+        .site-shell {
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-content {
+            flex: 1;
+            width: min(1180px, 100%);
+            margin: 0 auto;
+            padding: 36px 6vw 44px;
+            display: grid;
+            grid-template-columns: minmax(0, .95fr) minmax(300px, 1.05fr);
+            align-items: center;
+            gap: clamp(24px, 6vw, 84px);
+        }
+
+        .message {
+            position: relative;
+            z-index: 1;
+            animation: arrive 700ms cubic-bezier(.2, .7, .2, 1) both;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            margin: 0 0 20px;
+            color: var(--blue);
+            font-size: 20px;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            width: 32px;
+            height: 3px;
+            background: var(--blue);
+            content: "";
+        }
+
+        h1 {
+            max-width: 560px;
+            margin: 0;
+            font-size: clamp(38px, 5.2vw, 64px);
+            line-height: 1.08;
+            font-weight: 800;
+        }
+
+        .intro {
+            max-width: 470px;
+            margin: 20px 0 0;
+            color: #566168;
+            font-size: 16px;
+            line-height: 1.75;
+        }
+
+        .contact-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .contact-button {
+            min-height: 50px;
+            padding: 0 19px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: 1px solid var(--blue);
+            border-radius: 6px;
+            color: #fff;
+            background: var(--blue);
+            font: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: background 160ms ease, transform 160ms ease, border-color 160ms ease;
+        }
+
+        .contact-button:hover { transform: translateY(-2px); background: var(--blue-dark); border-color: var(--blue-dark); }
+        .contact-button:active { transform: translateY(0); }
+        .contact-button.secondary { color: var(--blue-dark); background: transparent; }
+        .contact-button.secondary:hover { color: #fff; background: var(--blue-dark); }
+
+        .mascot-wrap {
+            min-height: 390px;
+            display: grid;
+            place-items: center;
+            animation: arrive 850ms 100ms cubic-bezier(.2, .7, .2, 1) both;
+        }
+
+        .mascot {
+            display: block;
+            width: min(100%, 520px);
+            max-height: min(58vh, 570px);
+            object-fit: contain;
+            animation: gentle-float 4.5s ease-in-out 900ms infinite;
+        }
+
+        @keyframes arrive {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes gentle-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @media (max-width: 760px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 24px;
+                padding: 48px 6vw 32px;
+            }
+            .message { text-align: center; }
+            .eyebrow { justify-content: center; }
+            h1, .intro { margin-left: auto; margin-right: auto; }
+            .contact-actions { justify-content: center; }
+            .mascot-wrap { min-height: 0; max-height: 390px; }
+            .mascot { width: min(100%, 390px); max-height: 360px; }
+        }
+
+        @media (max-width: 420px) {
+            .contact-actions { flex-direction: column; align-items: stretch; }
+            .contact-button { width: 100%; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="site-shell">
+        <header class="w-full bg-brand-cream sticky top-0 z-50 transition-all border-b border-brand-blue/10 shadow-sm"
+            data-purpose="header">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+                <a class="flex items-center gap-2 group" data-purpose="brand-logo" href="index.html">
+                    <img alt="Peniel Dental Clinic logo" class="w-14 h-14 object-contain" src="assets/logo.png" />
+                    <div class="flex flex-col leading-none text-brand-ink">
+                        <span class="text-2xl font-extrabold tracking-tight text-brand-ink">Peniel</span>
+                        <span class="text-sm font-semibold tracking-wider text-brand-blue">Dental Clinic</span>
+                    </div>
+                </a>
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-brand-ink/80" aria-label="Main navigation">
+                    <a class="hover:text-brand-blue transition-colors duration-150" href="index.html">HOME</a>
+                    <a class="hover:text-brand-blue transition-colors duration-150" href="coming-soon.html">ABOUT US</a>
+                    <a class="hover:text-brand-blue transition-colors duration-150" href="coming-soon.html">SERVICES</a>
+                    <a class="hover:text-brand-blue transition-colors duration-150" href="coming-soon.html">CONTACT</a>
+                </nav>
+                <div>
+                    <a class="inline-flex items-center justify-center bg-brand-blue hover:bg-brand-darkblue text-white text-xs md:text-sm font-extrabold px-6 py-3 rounded-full transition-transform duration-200 transform hover:scale-105 shadow-md shadow-brand-blue/25 tracking-wider"
+                        href="https://wa.me/2348116777228?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20Peniel%20Dental%20Clinic."
+                        target="_blank" rel="noopener noreferrer">
+                        Schedule a Visit
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="message" aria-labelledby="coming-soon-title">
+                <p class="eyebrow">COMING SOON</p>
+                <h1 id="coming-soon-title">We’re currently working on our website.</h1>
+                <p class="intro">You can still reach Peniel Dental Clinic by phone or WhatsApp.</p>
+                <div class="contact-actions">
+                    <a class="contact-button" href="tel:+2348116777228">
+                        <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                        <span>Call +234 811 677 7228</span>
+                    </a>
+                    <a class="contact-button secondary" href="https://wa.me/2348116777228?text=Hello%2C%20I%20would%20like%20to%20contact%20Peniel%20Dental%20Clinic." target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                        <span>Message on WhatsApp</span>
+                    </a>
+                </div>
+            </section>
+            <div class="mascot-wrap">
+                <img class="mascot" src="assets/Cheerful_coming_soon_Tooth_Mascot.png" alt="A cheerful tooth mascot waving hello" />
+            </div>
+        </main>
+
+        <footer class="bg-brand-dark text-white relative pt-12 pb-8 overflow-hidden" data-purpose="site-footer" id="contact">
+            <div class="max-w-4xl mx-auto px-4 text-center relative mb-12">
+                <div class="w-64 sm:w-80 h-32 sm:h-40 bg-brand-blue mx-auto rounded-t-full flex items-center justify-center relative shadow-lg">
+                    <div class="flex items-center gap-2 text-white">
+                        <img alt="Peniel Dental Clinic logo" class="w-16 h-16 object-contain" src="assets/logo.png" />
+                        <div class="text-left leading-tight">
+                            <div class="text-2xl font-extrabold tracking-tight">Peniel</div>
+                            <div class="text-sm font-semibold tracking-wider text-blue-100">Dental Clinic</div>
+                        </div>
+                    </div>
+                    <div class="absolute -left-10 -bottom-2 w-12 h-12 rounded-full overflow-hidden border-2 border-white shadow hidden sm:block">
+                        <img alt="Smiling face" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBABm4ub_UxGOtRLkKFIxbsg4C6wZuSrmLmwwTdXECa8UxkD-U8-v6MI-6FVH7tDv7hgYLd2LQEVXVmI527cgCGME95obyKh29AQ_rnw--y7AGnKvO4QckBsglXluax56xfuH47tusYXZAiDUV3QjOIyRNc00F2UlaVWReE1ZUmyEGzFP_c16CWabnDOsxdT2QKQJYKgs8m5wX7TTOU8_-VZe66n2wOmRTZCd6S3bMR" />
+                    </div>
+                    <div class="absolute -right-10 -bottom-2 w-12 h-12 rounded-full overflow-hidden border-2 border-white shadow hidden sm:block">
+                        <img alt="Smiling face" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXDRgyGJ04a4dOQkqTGk_PtG4N7AI9EvjHNfJHUMe3hsHKJJXH2_pa_PZ6I1QoAoAcf2aeihRIV7lHXKVeHVWBYvl9ZFNe7ib3ur6x9Uyb5SEOxeAyFreSUaWV03q5OTlPs366cqzn4tL9y-bMItceRoo1p3h_f_T3p_0NEnFvt3knbmDUWdqAsVH4AK7lPeUI7WuWNueUTMG33e-NHy5rfw6A9ei3GCehjAQNjJFj" />
+                    </div>
+                </div>
+            </div>
+            <div class="max-w-2xl mx-auto px-4 sm:px-6 text-center space-y-4">
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">A Little Dental Knowledge Goes a Long Way.</h2>
+                <p class="text-xs sm:text-sm text-slate-400 max-w-lg mx-auto leading-relaxed">
+                    Get useful oral healthcare advice, practical tips, clinic updates, and information about our latest
+                    services delivered straight to your inbox.
+                </p>
+                <a class="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-blue-200" href="tel:+2348116777228">
+                    <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                    <span>+234 811 677 7228</span>
+                </a>
+                <form class="space-y-3 pt-4 text-left max-w-lg mx-auto" data-purpose="newsletter-form" onsubmit="event.preventDefault();">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">First Name <span class="text-red-400">*</span></label>
+                            <input class="w-full bg-[#E5E9F0] text-slate-900 text-sm rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-brand-blue focus:outline-none" placeholder="First name" required type="text" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Email Address <span class="text-red-400">*</span></label>
+                            <input class="w-full bg-[#E5E9F0] text-slate-900 text-sm rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-brand-blue focus:outline-none" placeholder="you@email.com" required type="email" />
+                        </div>
+                    </div>
+                    <button class="w-full bg-brand-blue hover:bg-brand-darkblue text-white font-extrabold text-xs uppercase py-3 rounded-lg transition-colors tracking-wider" type="submit">
+                        Join Our Newsletter
+                    </button>
+                </form>
+                <div class="flex justify-center items-center gap-3 pt-6">
+                    <a aria-label="Facebook" class="w-8 h-8 rounded-full bg-brand-blue text-white flex items-center justify-center text-xs hover:bg-blue-600 transition-colors" href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a aria-label="Twitter" class="w-8 h-8 rounded-full bg-brand-blue text-white flex items-center justify-center text-xs hover:bg-blue-600 transition-colors" href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a aria-label="Instagram" class="w-8 h-8 rounded-full bg-brand-blue text-white flex items-center justify-center text-xs hover:bg-blue-600 transition-colors" href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a aria-label="LinkedIn" class="w-8 h-8 rounded-full bg-brand-blue text-white flex items-center justify-center text-xs hover:bg-blue-600 transition-colors" href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+                <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 pt-8 border-t border-slate-800 text-xs font-semibold text-slate-300" aria-label="Footer navigation">
+                    <a class="hover:text-white transition-colors" href="index.html">Home</a>
+                    <a class="hover:text-white transition-colors" href="coming-soon.html">About Us</a>
+                    <a class="hover:text-white transition-colors" href="coming-soon.html">Services</a>
+                    <a class="hover:text-white transition-colors" href="coming-soon.html">Contact</a>
+                </nav>
+                <div class="pt-4 text-[10px] sm:text-xs text-slate-500 uppercase tracking-widest">
+                    © 2026 Peniel Dental Clinic. All Rights Reserved.
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

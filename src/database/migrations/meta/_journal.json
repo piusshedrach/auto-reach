@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1795825245593,
+      "tag": "0000_tidy_nighthawk",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1795827773950,
+      "tag": "0001_bitter_jackal",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795828184758,
+      "tag": "0002_reflective_speedball",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1795828593444,
+      "tag": "0003_lowly_stick",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1796116699099,
+      "tag": "0004_cultured_cyclops",
+      "breakpoints": true
+    }
+  ]
+}
