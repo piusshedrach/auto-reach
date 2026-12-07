@@ -23,6 +23,7 @@
     "worker:deployment": "tsx workers/deployment.worker.ts",
     "worker:followup": "tsx workers/followup.worker.ts",
     "whatsapp:link": "tsx scripts/whatsapp.ts link",
+    "whatsapp:accounts": "tsx scripts/whatsapp.ts accounts",
     "whatsapp:status": "tsx scripts/whatsapp.ts status",
     "whatsapp:send": "tsx scripts/whatsapp.ts send",
     "whatsapp:outreach": "tsx scripts/whatsapp-outreach.ts",

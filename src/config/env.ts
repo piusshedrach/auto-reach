@@ -140,6 +140,8 @@ const EnvSchema = z.object({
   WHATSAPP_PROVIDER: z.enum(['simulation', 'baileys']).default('simulation'),
   /** Linked-device credentials. Under `DATA_DIR`, which is gitignored. */
   WHATSAPP_AUTH_DIR: z.string().min(1).default('./data/whatsapp-auth'),
+  /** Root holding one auth directory per linked account (multi-account). */
+  WHATSAPP_ACCOUNTS_DIR: z.string().min(1).default('./data/whatsapp-accounts'),
   /**
    * E.164 digits (country code first) used to request a pairing code instead of
    * printing a QR payload. Should be the dedicated outreach number.

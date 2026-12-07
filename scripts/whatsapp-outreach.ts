@@ -17,7 +17,7 @@
  *   npm run whatsapp:outreach -- --text="..." --dry-run
  */
 
-import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { env } from '../src/config/env.js';
 import { renderTemplate, TemplateError } from '../src/config/outreach.js';
@@ -38,16 +38,20 @@ Direct WhatsApp outreach from a CSV (no pipeline, no database).
   npm run whatsapp:outreach -- --text-file=message.txt [options]
 
 Options:
-  --csv=<path>        CSV to read (default ${DEFAULT_CSV})
+  --csv=<path>        CSV file, or a folder holding exactly one .csv
+                      (default ${DEFAULT_CSV})
   --limit=<n>         Recipients to message this run (default ${DEFAULT_LIMIT})
   --per-minute=<n>    Send pace, 1..${MAX_PER_MINUTE} (default ${MAX_PER_MINUTE})
   --to=<+234...>      Test mode: send only to this number, then stop
-  --text=<message>    Message body; supports {{businessName}} and {{city}}
-  --text-file=<path>  Read the message body from a file
+  --text=<message>    Message body typed inline; supports {{businessName}}, {{city}}
+  --text-file=<path>  Read the message body from a file (use this for multi-line)
   --without-website   Only clinics with no website of their own
+  --accounts=a,b      Comma list of account names to split the job across
+                      (default: all linked accounts in WHATSAPP_ACCOUNTS_DIR)
+  --account=<name>    Use a single named account
   --dry-run           Render and list recipients; send nothing
 
-Uses WHATSAPP_PROVIDER=baileys and the linked device in WHATSAPP_AUTH_DIR.
+Uses WHATSAPP_PROVIDER=baileys and linked devices under WHATSAPP_ACCOUNTS_DIR.
 Requires a confirmable real connection: this sends visible WhatsApp messages.
 `.trim();
 
@@ -64,6 +68,7 @@ interface LedgerEntry {
   name?: string;
   status: 'sent' | 'failed' | 'uncertain';
   providerMessageId?: string | null;
+  account?: string;
   at: string;
 }
 
@@ -118,6 +123,72 @@ function digitsOf(raw: string | undefined): string | null {
   return digits;
 }
 
+const ACCOUNTS_ROOT = env.WHATSAPP_ACCOUNTS_DIR ?? './data/whatsapp-accounts';
+
+function accountStatus(dir: string): { linked: boolean; phone: string | null } {
+  const credsPath = join(dir, 'creds.json');
+  if (!existsSync(credsPath)) return { linked: false, phone: null };
+  try {
+    const parsed = JSON.parse(readFileSync(credsPath, 'utf8')) as any;
+    const meId: string | null = parsed && parsed.me && parsed.me.id ? String(parsed.me.id) : null;
+    const phone: string | null = meId
+      ? (meId.split(':')[0] ?? '').split('@')[0] ?? null
+      : null;
+    return { linked: Boolean(parsed && (parsed.registered || meId)), phone: phone === '' ? null : phone };
+  } catch {
+    return { linked: false, phone: null };
+  }
+}
+
+function discoverAccounts(): { name: string; dir: string }[] {
+  const out: { name: string; dir: string }[] = [];
+  const seen = new Set<string>();
+  if (existsSync(ACCOUNTS_ROOT)) {
+    for (const name of readdirSync(ACCOUNTS_ROOT)) {
+      const full = join(ACCOUNTS_ROOT, name);
+      try {
+        if (statSync(full).isDirectory()) {
+          out.push({ name, dir: full });
+          seen.add(full);
+        }
+      } catch {
+        /* ignore */
+      }
+    }
+  }
+  const legacy = env.WHATSAPP_AUTH_DIR;
+  if (existsSync(legacy) && !seen.has(legacy) && !legacy.startsWith(ACCOUNTS_ROOT)) {
+    out.push({ name: 'default', dir: legacy });
+  }
+  return out;
+}
+
+/** Resolve the list of auth dirs to use for this run. */
+function resolveAccountDirs(flags: Map<string, string>): string[] {
+  const explicitAccounts = flags.get('accounts');
+  const single = flags.get('account');
+  const toDir = (name: string): string => {
+    if (name === 'default' && existsSync(env.WHATSAPP_AUTH_DIR) && !env.WHATSAPP_AUTH_DIR.startsWith(ACCOUNTS_ROOT)) {
+      return env.WHATSAPP_AUTH_DIR;
+    }
+    return join(ACCOUNTS_ROOT, name);
+  };
+  if (explicitAccounts) {
+    return explicitAccounts
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .map(toDir);
+  }
+  if (single) {
+    return [toDir(single)];
+  }
+  // Auto-discover linked accounts.
+  return discoverAccounts()
+    .filter((a) => accountStatus(a.dir).linked)
+    .map((a) => a.dir);
+}
+
 function ledgerPath(): string {
   return join(env.DATA_DIR, 'outreach', 'sent-ledger.jsonl');
 }
@@ -147,6 +218,22 @@ function recordLedger(entry: LedgerEntry): void {
   const path = ledgerPath();
   mkdirSync(dirname(path), { recursive: true });
   appendFileSync(path, `${JSON.stringify(entry)}\n`);
+}
+
+/** Accepts a .csv file, or a folder containing exactly one .csv. */
+function resolveCsvPath(input: string): string {
+  const stat = statSync(input, { throwIfNoEntry: false });
+  if (!stat) fail(`CSV not found: ${input}`);
+  if (!stat.isDirectory()) return input;
+
+  const candidates = readdirSync(input).filter((name) => name.toLowerCase().endsWith('.csv'));
+  if (candidates.length === 1) return join(input, candidates[0] as string);
+  if (candidates.length === 0) fail(`No .csv file inside ${input}`);
+  fail(
+    `${input} holds ${candidates.length} CSV files; pass the one you want with --csv.\n` +
+      candidates.map((name) => `  - ${join(input, name)}`).join('\n'),
+  );
+  throw new Error('unreachable');
 }
 
 function readLeads(csvPath: string): { leads: Lead[]; skipped: number } {
@@ -285,8 +372,7 @@ async function main(): Promise<number> {
     ];
     console.log(`Test mode: one message to +${testTo}.`);
   } else {
-    const csvPath = flags.get('csv') ?? DEFAULT_CSV;
-    if (!existsSync(csvPath)) fail(`CSV not found: ${csvPath}`);
+    const csvPath = resolveCsvPath(flags.get('csv') ?? DEFAULT_CSV);
 
     const parsed = readLeads(csvPath);
     skipped = parsed.skipped;
@@ -343,23 +429,46 @@ async function main(): Promise<number> {
     return 0;
   }
 
-  const provider = createBaileysProvider(env, {
-    logger: {
-      info: (fields, message) => console.log(`  · ${message ?? ''}`, fields),
-      warn: (fields, message) => console.warn(`  ! ${message ?? ''}`, fields),
-      error: (fields, message) => console.error(`  ✗ ${message ?? ''}`, fields),
-      debug: () => {
-        /* the adapter's debug log is too noisy for a batch run */
+  // Resolve the accounts to use for this run.
+  const accountDirs = resolveAccountDirs(flags);
+  if (accountDirs.length === 0) {
+    fail(
+      'No linked WhatsApp accounts found.\n' +
+        'Link one with: npm run whatsapp:link -- --account=acct1\n' +
+        'Then check:     npm run whatsapp:accounts',
+    );
+  }
+  const linkedAccounts = accountDirs.filter((dir) => accountStatus(dir).linked);
+  if (linkedAccounts.length === 0) {
+    fail(
+      'None of the selected accounts are linked.\n' +
+        accountDirs.map((d) => `  ${d}: ${accountStatus(d).linked ? 'linked' : 'NOT linked'}`).join('\n'),
+    );
+  }
+  // Drop unlinked selected accounts silently (they contribute nothing).
+  const accounts = linkedAccounts;
+  console.log(`Accounts: ${accounts.map((d) => `${d} (${accountStatus(d).phone ?? '?'})`).join(', ')}`);
+
+  const makeProvider = (dir: string) =>
+    createBaileysProvider({ ...env, WHATSAPP_AUTH_DIR: dir } as typeof env, {
+      logger: {
+        info: (fields, message) => console.log(`  · ${message ?? ''}`, fields),
+        warn: (fields, message) => console.warn(`  ! ${message ?? ''}`, fields),
+        error: (fields, message) => console.error(`  ✗ ${message ?? ''}`, fields),
+        debug: () => {
+          /* the adapter's debug log is too noisy for a batch run */
+        },
       },
-    },
-  });
+    });
+
+  const providers = accounts.map((dir) => ({ dir, provider: makeProvider(dir) }));
 
   console.log('\nConnecting…');
-  await provider.connect();
+  for (const { provider } of providers) await provider.connect();
   try {
-    await provider.waitUntilConnected(120_000);
+    await Promise.all(providers.map(({ provider }) => provider.waitUntilConnected(120_000)));
   } catch (error) {
-    await provider.close();
+    for (const { provider } of providers) await provider.close();
     fail(
       `WhatsApp did not connect: ${error instanceof Error ? error.message : String(error)}` +
         '\nNothing was sent. Check the linked device with: npm run whatsapp:status',
@@ -367,71 +476,83 @@ async function main(): Promise<number> {
   }
 
   const gapMs = Math.ceil(60_000 / perMinute) + GAP_BUFFER_MS;
-  console.log(`Connected. Pacing ${perMinute}/min (${gapMs}ms between sends).\n`);
+  console.log(`Connected. Pacing ${perMinute}/min per account (${gapMs}ms between sends).\n`);
 
-  let sent = 0;
-  let failed = 0;
-  let uncertain = 0;
-  let templateSkipped = 0;
+  // Shard targets round-robin across accounts.
+  const shards: Lead[][] = accounts.map(() => []);
+  targets.forEach((lead, i) => {
+    shards[i % accounts.length]!.push(lead);
+  });
+
+  const totals = { sent: 0, failed: 0, uncertain: 0, templateSkipped: 0 };
   const startedAt = Date.now();
+  let completed = 0;
+  const totalTargets = targets.length;
 
-  for (let index = 0; index < targets.length; index += 1) {
-    const lead = targets[index] as Lead;
+  const worker = async (accountIndex: number): Promise<void> => {
+    const { dir, provider } = providers[accountIndex]!;
+    const accountName = dir.split(/[/\\]/).pop() ?? dir;
+    const shard = shards[accountIndex]!;
+    for (let i = 0; i < shard.length; i += 1) {
+      const lead = shard[i] as Lead;
+      if (i > 0) await sleep(gapMs);
 
-    if (index > 0) {
-      await sleep(gapMs);
+      let rendered: string;
+      try {
+        rendered = renderTemplate({ id: 'cli', body }, variablesFor(lead));
+      } catch (error) {
+        totals.templateSkipped += 1;
+        console.error(
+          `[${completed + 1}/${totalTargets}] +${lead.phone} skipped: ` +
+            (error instanceof TemplateError ? error.message : String(error)),
+        );
+        completed += 1;
+        continue;
+      }
+
+      const result = await sendWithRateLimitRetry(provider, lead, rendered);
+      const label = `[${completed + 1}/${totalTargets}] +${lead.phone} (${accountName})`;
+
+      if (result.status === 'sent') {
+        totals.sent += 1;
+        console.log(`${label} sent (${result.providerMessageId ?? 'no id'})`);
+      } else if (result.status === 'uncertain') {
+        totals.uncertain += 1;
+        console.warn(
+          `${label} UNCERTAIN — not retried; check the phone. ` +
+            `${result.error?.code ?? ''} ${result.error?.message ?? ''}`.trim(),
+        );
+      } else {
+        totals.failed += 1;
+        console.error(
+          `${label} failed: ${result.error?.code ?? 'unknown'} ${result.error?.message ?? ''}`.trim(),
+        );
+      }
+
+      recordLedger({
+        phone: lead.phone,
+        name: lead.name,
+        status: result.status,
+        providerMessageId: result.providerMessageId,
+        account: accountName,
+        at: new Date().toISOString(),
+      });
+      completed += 1;
     }
+  };
 
-    let rendered: string;
-    try {
-      rendered = renderTemplate({ id: 'cli', body }, variablesFor(lead));
-    } catch (error) {
-      templateSkipped += 1;
-      console.error(
-        `[${index + 1}/${targets.length}] +${lead.phone} skipped: ` +
-          (error instanceof TemplateError ? error.message : String(error)),
-      );
-      continue;
-    }
+  await Promise.all(accounts.map((_, i) => worker(i)));
 
-    const result = await sendWithRateLimitRetry(provider, lead, rendered);
-    const label = `[${index + 1}/${targets.length}] +${lead.phone}`;
-
-    if (result.status === 'sent') {
-      sent += 1;
-      console.log(`${label} sent (${result.providerMessageId ?? 'no id'})`);
-    } else if (result.status === 'uncertain') {
-      uncertain += 1;
-      console.warn(
-        `${label} UNCERTAIN — not retried; check the phone. ` +
-          `${result.error?.code ?? ''} ${result.error?.message ?? ''}`.trim(),
-      );
-    } else {
-      failed += 1;
-      console.error(
-        `${label} failed: ${result.error?.code ?? 'unknown'} ${result.error?.message ?? ''}`.trim(),
-      );
-    }
-
-    recordLedger({
-      phone: lead.phone,
-      name: lead.name,
-      status: result.status,
-      providerMessageId: result.providerMessageId,
-      at: new Date().toISOString(),
-    });
-  }
-
-  await provider.close();
+  for (const { provider } of providers) await provider.close();
 
   const elapsed = Math.round((Date.now() - startedAt) / 1000);
   console.log(
-    `\nDone in ${elapsed}s — sent ${sent}, failed ${failed}, uncertain ${uncertain}` +
-      (templateSkipped > 0 ? `, skipped ${templateSkipped} (template)` : '') +
+    `\nDone in ${elapsed}s — sent ${totals.sent}, failed ${totals.failed}, uncertain ${totals.uncertain}` +
+      (totals.templateSkipped > 0 ? `, skipped ${totals.templateSkipped} (template)` : '') +
       `.\nLedger: ${ledgerPath()}`,
   );
 
-  return failed === 0 && uncertain === 0 && templateSkipped === 0 ? 0 : 1;
+  return totals.failed === 0 && totals.uncertain === 0 && totals.templateSkipped === 0 ? 0 : 1;
 }
 
 main()

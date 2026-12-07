@@ -16,7 +16,7 @@
  */
 
 import { createRequire } from 'node:module';
-import { existsSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const require = createRequire(import.meta.url);
@@ -30,9 +30,10 @@ import { createBaileysProvider } from '../src/providers/whatsapp/index.js';
 const USAGE = `
 Auto-Reach WhatsApp CLI
 
-  npm run whatsapp:link [-- --fresh] [-- --qr]
-  npm run whatsapp:status
-  npm run whatsapp:send -- --to=+2348012345678 --text="Hello"
+  npm run whatsapp:accounts                       # list linked/free accounts
+  npm run whatsapp:link [-- --account=<name>] [-- --fresh] [-- --qr]
+  npm run whatsapp:status [-- --account=<name>]
+  npm run whatsapp:send -- --to=+2348012345678 --text="Hello" [-- --account=<name>]
 
 Requires WHATSAPP_PROVIDER=baileys. Set WHATSAPP_PAIRING_NUMBER (E.164 digits,
 no plus sign) to receive a pairing code instead of a QR payload.
@@ -83,6 +84,71 @@ function discardUnregisteredAuth(dir: string): void {
   console.log('Discarded credentials from an interrupted pairing (that device never registered).');
 }
 
+const ACCOUNTS_ROOT = env.WHATSAPP_ACCOUNTS_DIR ?? './data/whatsapp-accounts';
+
+/** Read creds.json and report whether an auth dir holds a linked device. */
+function accountStatus(dir: string): { linked: boolean; phone: string | null } {
+  const credsPath = join(dir, 'creds.json');
+  if (!existsSync(credsPath)) return { linked: false, phone: null };
+  try {
+    const parsed = JSON.parse(readFileSync(credsPath, 'utf8')) as any;
+    const meId: string | null = parsed && parsed.me && parsed.me.id ? String(parsed.me.id) : null;
+    const phone: string | null = meId ? ((meId as string).split(':')[0] ?? '').split('@')[0] ?? null : null;
+    const linked = Boolean(parsed && (parsed.registered || meId));
+    return { linked, phone };
+  } catch {
+    return { linked: false, phone: null };
+  }
+}
+
+/** All auth dirs known to this installation (accounts root + legacy single dir). */
+function discoverAccounts(): { name: string; dir: string }[] {
+  const out: { name: string; dir: string }[] = [];
+  const seen = new Set<string>();
+  if (existsSync(ACCOUNTS_ROOT)) {
+    for (const name of readdirSync(ACCOUNTS_ROOT)) {
+      const full = join(ACCOUNTS_ROOT, name);
+      try {
+        if (statSync(full).isDirectory()) {
+          out.push({ name, dir: full });
+          seen.add(full);
+        }
+      } catch {
+        /* ignore */
+      }
+    }
+  }
+  // Legacy single-account dir, if it is not already inside the accounts root.
+  const legacy = env.WHATSAPP_AUTH_DIR;
+  if (existsSync(legacy) && !seen.has(legacy) && !legacy.startsWith(ACCOUNTS_ROOT)) {
+    out.push({ name: 'default (legacy)', dir: legacy });
+  }
+  return out;
+}
+
+function resolveAuthDir(flags: Map<string, string>): string {
+  const explicit = flags.get('auth-dir');
+  if (explicit) return explicit;
+  const account = flags.get('account') ?? flags.get('new');
+  if (account) {
+    if (account === 'default' && existsSync(env.WHATSAPP_AUTH_DIR) && !env.WHATSAPP_AUTH_DIR.startsWith(ACCOUNTS_ROOT)) {
+      return env.WHATSAPP_AUTH_DIR;
+    }
+    return join(ACCOUNTS_ROOT, account);
+  }
+  const accounts = discoverAccounts();
+  const linked = accounts.filter((a) => accountStatus(a.dir).linked);
+  if (accounts.length === 0) {
+    // Fall back to the configured single dir.
+    return env.WHATSAPP_AUTH_DIR;
+  }
+  if (linked.length === 1 && accounts.length === 1) {
+    return linked[0]!.dir;
+  }
+  // Ambiguous: caller must choose.
+  return '';
+}
+
 const [command = 'status', ...rest] = process.argv.slice(2);
 const flags = parseFlags(rest);
 
@@ -131,7 +197,18 @@ function detail(fields: Record<string, unknown>): string {
 
 const useQr = flags.has('qr');
 
-const provider = createBaileysProvider(env, {
+const resolvedDir = resolveAuthDir(flags);
+if (resolvedDir === '') {
+  console.log('Multiple accounts found; choose one with --account=<name>:\n');
+  for (const a of discoverAccounts()) {
+    const s = accountStatus(a.dir);
+    console.log(`  ${a.name.padEnd(20)} ${s.linked ? 'LINKED' : 'free/unlinked'}${s.phone ? '  ' + s.phone : ''}  ${a.dir}`);
+  }
+  process.exit(2);
+}
+const config = { ...env, WHATSAPP_AUTH_DIR: resolvedDir };
+
+const provider = createBaileysProvider(config as typeof env, {
   logger,
   pairingNumber: useQr ? null : undefined,
   onQr: (qr) => {
@@ -161,8 +238,32 @@ const provider = createBaileysProvider(env, {
   },
 });
 
+async function listAccounts(): Promise<number> {
+  const accounts = discoverAccounts();
+  if (accounts.length === 0) {
+    console.log('No accounts found.\nCreate one with: npm run whatsapp:link -- --account=acct1');
+    return 0;
+  }
+  console.log('WhatsApp accounts:\n');
+  for (const a of accounts) {
+    const s = accountStatus(a.dir);
+    console.log(
+      `  ${a.name.padEnd(22)} ${s.linked ? 'LINKED ' : 'free   '}` +
+        `${s.phone ? '  ' + s.phone : ''}\n      ${a.dir}`,
+    );
+  }
+  console.log(
+    '\nLink a free/new account: npm run whatsapp:link -- --account=<name>\n' +
+      'Re-link (wipe):           npm run whatsapp:link -- --account=<name> --fresh',
+  );
+  return 0;
+}
+
 async function main(): Promise<number> {
   switch (command) {
+    case 'accounts':
+    case 'list':
+      return listAccounts();
     case 'link':
       return link();
     case 'status':
@@ -175,11 +276,18 @@ async function main(): Promise<number> {
 }
 
 async function link(): Promise<number> {
+  const status = accountStatus(resolvedDir);
+  if (status.linked && !flags.has('fresh')) {
+    console.log(`\nAccount "${flags.get('account') ?? flags.get('new') ?? 'default'}" is already LINKED as ${status.phone ?? 'unknown'}.`);
+    console.log('Refusing to re-link. Use --fresh to wipe and re-pair, or pick another --account=<name>.\n');
+    process.exit(0);
+  }
+
   if (flags.has('fresh')) {
-    rmSync(env.WHATSAPP_AUTH_DIR, { recursive: true, force: true });
-    console.log(`Cleared ${env.WHATSAPP_AUTH_DIR}; starting a new pairing.`);
+    rmSync(resolvedDir, { recursive: true, force: true });
+    console.log(`Cleared ${resolvedDir}; starting a new pairing.`);
   } else {
-    discardUnregisteredAuth(env.WHATSAPP_AUTH_DIR);
+    discardUnregisteredAuth(resolvedDir);
   }
 
   console.log('Connecting… this may take a few seconds.');
@@ -191,7 +299,7 @@ async function link(): Promise<number> {
 
   await provider.connect();
   try {
-    await provider.waitUntilConnected(180_000);
+    await provider.waitUntilConnected(600_000);
   } catch (error) {
     console.error(`\n${error instanceof Error ? error.message : String(error)}\n`);
     console.error(
@@ -214,7 +322,7 @@ async function link(): Promise<number> {
   const state = await provider.getConnectionStatus();
   console.log(`\nProvider: ${provider.meta.name}`);
   console.log(`Status:   ${state.status}`);
-  console.log(`Auth dir: ${env.WHATSAPP_AUTH_DIR}`);
+  console.log(`Auth dir: ${resolvedDir}`);
   console.log('\nCredentials are saved there. Keep listening for replies; Ctrl+C to stop.');
 
   provider.onMessage(async (message) => {
