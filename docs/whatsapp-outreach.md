@@ -28,6 +28,7 @@ The `--` after `whatsapp:outreach` is required for flags to reach the script.
 |---|---|
 | `--csv=<path>` | CSV file **or** a folder holding exactly one `.csv` |
 | `--limit=<n>` | Recipients this run (default 50) |
+| `--range=<a>-<b>` | 1-based slice of the lead list, inclusive (`21-40`); applied before `--limit` |
 | `--per-minute=<n>` | Pace, 1–5 (default 5) |
 | `--to=<+234...>` | Test mode: send one message to this number, then stop |
 | `--text="<message>"` | Inline text (single line) |
@@ -96,3 +97,31 @@ npm run whatsapp:outreach -- --csv=... --text-file=... --accounts=acct1,acct2
 ```
 
 Ledger entries record which account sent each message.
+
+## Chopping the list into ranges
+
+`--range` counts **eligible leads** in CSV order: 1 is the first row with a
+usable `phone_international`, skipping our own number and (with
+`--without-website`) firms that have a website. Already-messaged numbers
+inside the range are still skipped by the ledger, so a range only ever sends
+what is left.
+
+```cmd
+:: check the size first
+npm run whatsapp:outreach -- --csv=... --text-file=... --range=1-61 --dry-run
+
+:: chunk 1 -> leads 1..20, chunk 2 -> 21..40, chunk 3 -> 41..61
+npm run whatsapp:outreach -- --csv=... --text-file=... --range=1-20
+npm run whatsapp:outreach -- --csv=... --text-file=... --range=21-40
+npm run whatsapp:outreach -- --csv=... --text-file=... --range=41-61
+```
+
+Each run auto-splits its slice round-robin across every linked account, so
+three accounts sharing 61 leads get roughly 21/20/20. To pin a chunk to one
+account, add `--account=acct2` (or `--accounts=acct2,acct3`) instead of letting
+auto-discovery pick.
+
+Run chunks **one after another**, not side by side: each process reads the
+ledger at start, so two overlapping runs could message the same number twice.
+Pace is per account, so more accounts means more messages per minute overall
+(`--per-minute` still caps each account at 5).

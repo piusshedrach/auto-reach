@@ -41,6 +41,8 @@ Options:
   --csv=<path>        CSV file, or a folder holding exactly one .csv
                       (default ${DEFAULT_CSV})
   --limit=<n>         Recipients to message this run (default ${DEFAULT_LIMIT})
+  --range=<a>-<b>     1-based slice of the lead list, inclusive, e.g. 21-40
+                      (single number N means 1-N; applied before --limit)
   --per-minute=<n>    Send pace, 1..${MAX_PER_MINUTE} (default ${MAX_PER_MINUTE})
   --to=<+234...>      Test mode: send only to this number, then stop
   --text=<message>    Message body typed inline; supports {{businessName}}, {{city}}
@@ -357,12 +359,28 @@ async function main(): Promise<number> {
   // Send to the operator's own linked number is pointless and looks like spam.
   const self = env.WHATSAPP_PAIRING_NUMBER ?? null;
 
+  // `--range=21-40` selects positions 21..40 of the eligible lead list, so a
+  // batch can be chopped into disjoint chunks for separate runs/accounts.
+  const rangeRaw = flags.get('range');
+  let rangeStart = 1;
+  let rangeEnd = Number.POSITIVE_INFINITY;
+  if (rangeRaw !== undefined) {
+    const match = /^\s*(\d+)\s*(?:-\s*(\d+)\s*)?$/.exec(rangeRaw);
+    if (!match) fail('--range must look like 21-40 (or a single number N for 1-N).', 2);
+    rangeStart = Number(match[1]);
+    rangeEnd = match[2] ? Number(match[2]) : rangeStart;
+    if (rangeStart < 1 || rangeEnd < rangeStart) {
+      fail('--range start must be >= 1 and the end must not be before the start.', 2);
+    }
+  }
+
   let targets: Lead[];
   let skipped = 0;
   let alreadySent = 0;
   let duplicates = 0;
   let selfSkipped = 0;
   let hasWebsiteSkipped = 0;
+  let outOfRange = 0;
   const withoutWebsite = flags.has('without-website');
 
   if (testTo) {
@@ -379,7 +397,10 @@ async function main(): Promise<number> {
     const already = loadLedger();
     const seen = new Set<string>();
 
-    targets = [];
+    // Eligible == usable number, not our own, and (with --without-website) no
+    // website. Positions in this list are what --range counts, so the numbers
+    // stay stable run to run even as the ledger fills up.
+    const eligible: Lead[] = [];
     for (const lead of parsed.leads) {
       if (withoutWebsite && lead.hasOwnWebsite) {
         hasWebsiteSkipped += 1;
@@ -394,20 +415,38 @@ async function main(): Promise<number> {
         continue;
       }
       seen.add(lead.phone);
+      eligible.push(lead);
+    }
+    if (rangeStart > eligible.length) {
+      fail(
+        `--range starts at ${rangeStart} but only ${eligible.length} eligible leads ` +
+          `are in this CSV.`,
+      );
+    }
+
+    targets = [];
+    eligible.forEach((lead, index) => {
+      if (index + 1 < rangeStart || index + 1 > rangeEnd) {
+        outOfRange += 1;
+        return;
+      }
       if (already.has(lead.phone)) {
         alreadySent += 1;
-        continue;
+        return;
       }
-      if (targets.length >= limitRaw) continue;
+      if (targets.length >= limitRaw) return;
       targets.push(lead);
-    }
+    });
 
     console.log(
       `CSV: ${csvPath}\n` +
-        `Recipients: ${targets.length} (limit ${limitRaw}); skipped ` +
+        `Eligible leads: ${eligible.length}` +
+        (rangeRaw === undefined ? '' : ` (range ${rangeStart}-${Math.min(rangeEnd, eligible.length)})`) +
+        `\nRecipients: ${targets.length} (limit ${limitRaw}); skipped ` +
         `${skipped} invalid numbers, ${duplicates} duplicates, ` +
         `${alreadySent} already sent, ${selfSkipped} own number` +
-        (withoutWebsite ? `, ${hasWebsiteSkipped} with a website` : ''),
+        (withoutWebsite ? `, ${hasWebsiteSkipped} with a website` : '') +
+        (rangeRaw === undefined ? '' : `, ${outOfRange} outside the range`),
     );
   }
 
